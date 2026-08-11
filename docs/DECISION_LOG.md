@@ -1350,3 +1350,88 @@ not trigger a device prompt; learners request access only when they select an
 appropriate practice feature. Exported records can contain saved transcripts,
 feedback, and confirmed resume summaries, so the UI explains that before the
 download action.
+
+---
+
+## Decision 038 - Keep Onboarding Preferences Separate from the Learner Profile
+
+Date: 2026-07-18
+
+Status: Accepted
+
+Context: The MVP requires a short onboarding flow that captures a learning goal,
+experience level, and preferred practice mode. The existing learner profile only
+stores a display name and focus string, while the interview setup and saved
+attempt contracts must remain stable.
+
+Decision: Store onboarding choices in a separate validated version-1 local
+record. Use them only to prefill the first Interview Center setup and keep every
+prefilled value editable before the learner starts a simulation.
+
+Alternatives considered: Extending the learner profile schema, writing the
+choices into every attempt before the learner reviews them, requesting device
+permissions during onboarding, or making public-speaking selections behave as
+unsupported functional routes.
+
+Reason: A dedicated preference record avoids a migration to the existing profile
+and keeps learner intent distinct from saved interview evidence. Prefilling is
+useful personalization without locking learners into an assumption.
+
+Consequences: Onboarding is brief, persistent, and safe to re-run after local
+data reset. Preference storage does not request microphone access, modify stored
+attempts, or fabricate a secondary learning-track experience.
+
+---
+
+## Decision 039 - Fit the Academy Map Rather Than Crop It on Narrow Screens
+
+Date: 2026-07-18
+
+Status: Accepted
+
+Context: The Academy Hub sized its fixed-aspect-ratio map to the larger of the
+viewport width and a viewport-height-derived width. Portrait viewports therefore
+created an over-wide map inside an overflow-hidden stage, clipping the side
+campus destinations and their labels.
+
+Decision: Size the map to the smaller of those dimensions and cap it at the
+available width, preserving the full composition inside the stage. Keep the
+campus controls in the existing compact header, but give mobile controls and
+the smallest building targets 44px minimum hit areas.
+
+Alternatives considered: Horizontal panning, a separate mobile campus layout,
+removing side locations, or allowing the viewport to scroll the oversized map.
+
+Reason: Fitting the existing map retains all current destinations, labels, art,
+and keyboard semantics while making every location immediately visible and
+reachable on the primary navigation route.
+
+Consequences: Narrow portrait screens show the complete campus in a letterboxed
+stage instead of cropping it. Desktop uses the same composition when it fits,
+and touch users retain adequately sized controls without a second navigation
+implementation.
+
+---
+
+## Decision 040 - Treat the Academy Campus as the In-App Home
+
+Date: 2026-07-18
+
+Status: Accepted
+
+Context: The global header labelled its fallback route as â€œBack to Academyâ€
+but linked to the separate title screen. The header brand and Academy nav item
+also linked there, so leaving a campus building unexpectedly exited the Academy
+loop.
+
+Decision: Use `/academy` as the header back, brand, and Academy navigation
+destination everywhere inside the Academy experience. Keep `/` as the distinct
+title screen; its own header controls retain title-screen labels and routes.
+
+Reason: The campus map is the learnerâ€™s navigable hub. A consistent return path
+keeps building exploration in the educational flow and makes the title screen a
+deliberate destination rather than an accidental back action.
+
+Consequences: Building-level routes return to `/academy`, while nested lesson
+routes retain their closer contextual back destinations. Accessible labels now
+describe the actual Academy campus destination.

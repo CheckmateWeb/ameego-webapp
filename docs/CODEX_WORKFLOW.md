@@ -1759,3 +1759,79 @@ not a weakened assertion or a simulated network success.
 Validation result: Prettier, focused ESLint, strict TypeScript, and the two
 resume extraction tests pass. The complete suite now passes: 52 files and 235
 tests.
+
+## Contribution 043 - Required Learner Onboarding
+
+Date: 2026-07-18
+
+Feature: Add the required first-time onboarding journey before Academy entry.
+
+Codex inspected: The MVP specification, landing CTA, Academy route, existing
+local profile storage, interview setup state machine, response-mode selection,
+offline shell, and surrounding component tests.
+
+Codex implemented: A local, validated onboarding record; the `/onboarding`
+route and accessible three-choice form; landing-page routing into onboarding;
+an Academy-entry gate for direct first-time visits; interview goal, difficulty,
+and mode prefills; offline cache registration; and focused persistence, UI,
+landing, Academy, and simulation integration tests.
+
+Scope protection: Onboarding preferences remain separate from learner profiles
+and saved attempts. It does not request microphone permission, launch a
+simulation, lock any setup value, or present public speaking as an implemented
+secondary track.
+
+Validation result: Focused onboarding and interview-prefill tests pass; strict
+TypeScript and focused ESLint pass; the complete suite passes with 55 files and
+242 tests; the production build creates `/onboarding` among 33 routes; and a
+live browser check confirmed the CTA, required form choices, Academy navigation,
+and clean console.
+
+## Contribution 044 - Academy Hub Narrow-Viewport Recovery
+
+Feature: Keep the Academy campus destinations and HUD usable on mobile and
+resized browser widths.
+
+Codex inspected: The Academy route, campus map composition, responsive CSS
+module, building link semantics, shared audio controls, existing style contracts,
+and a live 375px-wide Academy Hub.
+
+Codex implemented: Replaced the forced over-wide map sizing with a bounded
+fit-to-viewport rule, retained the full map aspect ratio, raised mobile HUD
+controls to 44px targets, and protected the smallest 320px building targets
+with a 66px minimum width. The responsive style test now guards these bounds.
+
+Scope protection: Campus destinations, image assets, map coordinates, labels,
+audio state, connectivity status, Settings navigation, and desktop layout remain
+unchanged.
+
+Validation result: Focused Academy component and responsive-style tests pass,
+as do Prettier, strict TypeScript, diff integrity, and the production build with
+33 generated routes. A live 375px inspection confirmed all five building targets
+are fully visible and at least 47.5px tall; desktop target measurements remained
+inside a 1280px-wide viewport. Repository lint retains the pre-existing
+InterviewSimulator effect-rule error, and the full test suite exceeded the
+120-second command limit twice.
+
+## Contribution 045 - Academy Campus Header Navigation
+
+Feature: Return learners from campus buildings to the Academy map rather than
+the title screen.
+
+Codex inspected: The global MainNav back-destination helper, brand link,
+Academy nav item, route-aware control visibility, and the existing unit tests
+that encoded the incorrect `/practice` fallback.
+
+Codex implemented: Changed the Academy nav item and in-app brand target to
+`/academy`, made the top-level fallback return to the campus, retained the title
+screen as `/`, and updated contextual labels. The test suite now explicitly
+covers `/practice`, `/progress`, `/academy/home`, `/learn`, brand behavior, and
+the separate title-screen route.
+
+Scope protection: The Academy map, title-screen design, routes, audio controls,
+settings destination, nested lesson back behavior, and state management remain
+unchanged.
+
+Validation result: All 15 MainNav tests pass. The changed files pass focused
+ESLint, strict TypeScript, Prettier, diff integrity, and the production build
+with 33 generated routes.

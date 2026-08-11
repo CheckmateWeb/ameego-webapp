@@ -1691,6 +1691,59 @@ Status: Implemented and validated on 2026-07-17.
 
 ---
 
+# Milestone Update - Academy Hub Narrow-Viewport Recovery
+
+Status: Implemented and validated on 2026-07-18.
+
+## Completed
+
+- Replaced the portrait-overflow map width rule with a bounded map width that
+  preserves the complete 16:9 Academy composition inside the viewport.
+- Kept every existing campus building, label, route, keyboard behavior, and
+  desktop coordinate unchanged.
+- Raised mobile HUD targets to 44px and retained compact icon-only controls.
+- Ensured the smallest 320px campus building controls retain a 66px by 44px
+  clickable area.
+- Updated responsive style contracts to prevent a return to height-driven
+  horizontal map clipping.
+
+## Validation
+
+- Focused Academy Hub tests and responsive style tests pass, along with
+  Prettier, strict TypeScript, diff integrity, and the production build.
+- Live browser inspection at 375px confirmed all five campus targets are fully
+  visible and at least 47.5px tall. Desktop measurements at 1280px remain fully
+  within the viewport.
+- Repository lint still reports the pre-existing InterviewSimulator
+  `set-state-in-effect` error. The full Vitest command did not finish within the
+  120-second command limit on two attempts.
+
+---
+
+# Milestone Update - Academy Campus Header Navigation
+
+Status: Implemented and validated on 2026-07-18.
+
+## Completed
+
+- Repointed the global Academy navigation item and in-app brand link to the
+  `/academy` campus hub.
+- Made building-level header back controls return to `/academy`, including
+  Interview Center, Progress Library, Main Building, and Courses.
+- Kept `/` as the separate title screen with explicit title-screen labels.
+- Preserved contextual nested-lesson back paths and Academy header ownership.
+- Added regression coverage for all affected building routes and title-screen
+  separation.
+
+## Validation
+
+- All 15 focused MainNav tests pass; changed files pass focused ESLint, strict
+  TypeScript, Prettier, and diff integrity.
+- The production build passes and statically generates `/academy` plus all
+  33 application routes.
+
+---
+
 # Milestone Update - Complete Settings Center
 
 Status: Implemented and validated on 2026-07-18.
@@ -1732,6 +1785,42 @@ Status: Implemented and validated on 2026-07-18.
 - Repository-wide lint is still blocked by the pre-existing
   `InterviewSimulator.tsx` `react-hooks/set-state-in-effect` error;
   repository-wide format checking also reports unrelated pre-existing files.
+
+---
+
+# Milestone Update - Required Learner Onboarding
+
+Status: Implemented and validated on 2026-07-18.
+
+## Completed
+
+- Added a short `/onboarding` route with required choices for the learner's main
+  learning goal, experience level, and preferred response mode.
+- Changed the landing page primary action to start onboarding rather than enter
+  the Academy directly.
+- Added a client-side Academy gate that routes learners with no saved onboarding
+  record back to `/onboarding`, including direct `/academy` visits.
+- Stored validated onboarding preferences in a dedicated local version-1 record.
+- Applied the choices to the first Interview Center setup: the learning goal
+  prepopulates the practice-goals field, experience level sets difficulty, and
+  response mode is preselected after question generation.
+- Added the onboarding route to the offline application shell and incremented
+  its cache version so existing installs receive the new route.
+
+## Scope
+
+- Onboarding does not create a second learner profile, alter interview attempts,
+  or claim that microphone access has been granted. Learners still select and
+  can change every setup option before practice begins.
+
+## Validation
+
+- Focused onboarding, landing, offline-shell, and interview-prefill coverage
+  passes. The full suite passes: 55 files and 242 tests.
+- Strict TypeScript and focused ESLint pass. Production build passes and
+  statically generates `/onboarding` among 33 routes.
+- Live browser verification confirmed the CTA destination, required-choice
+  behavior, Academy navigation after save, and no console warnings or errors.
 
 ---
 
